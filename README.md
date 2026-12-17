@@ -1,14 +1,14 @@
-# MiniLLM-Lab
+# MiniLLM-Lab 低秩适配实验
 
-A NumPy study of low-rank adaptation on a 64-token bigram model. Install with `python -m pip install numpy`. A smoothed source count matrix provides frozen logits. The synthetic domain shift has rank two by construction, favoring rank-two adapters. Independent held-out transition counts measure negative log likelihood in nats per token. Full tuning and adapters use different fixed step sizes. Results describe one seed and cannot establish performance on large language models.
+使用 NumPy 在词表大小为 64 的二元语言模型上比较低秩适配与全参数微调。先运行 `python -m pip install numpy`。对源域转移计数进行平滑并取对数，得到冻结的基础分数。合成的目标域偏移设为秩 2，因此有利于秩 2 的适配器。用独立留出的转移计数计算每个词元的平均负对数似然（单位为 nat），数值越低越好。两种训练方式采用不同的固定步长。结果来自单个随机种子，无法据此推断大语言模型上的表现。
 
-## Run with Python 3.10+
+## 运行方法（Python 3.10 及以上版本）
 
 ```sh
 python train.py
 ```
 
-## Example output
+## 示例输出
 
 ```text
 Frozen test NLL 3.8010
